@@ -1,0 +1,399 @@
+/* ==========================================================================
+   Estilos Generales
+   ========================================================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f2f2;
+}
+
+/* ==========================================================================
+   Encabezado (Logotipo e Instituto)
+   ========================================================================== */
+.header {
+    background: #57a3f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.contenedor-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 20px;
+    object-fit: cover;
+    background: white;
+}
+
+.texto-header h1 {
+    margin: 0;
+    color: rgb(255, 255, 255);
+    font-size: 45px;
+}
+
+.texto-header p {
+    font-size: 22px;
+    font-style: italic;
+    color: white !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ==========================================================================
+   Navegación (Menú TOTALMENTE CENTRADO)
+   ========================================================================== */
+nav {
+    background: #0055aa;
+    position: relative;
+    z-index: 999;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente las pestañas */
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    position: relative; /* Bloquea el submenú para que no flote por la pantalla */
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 18px 22px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background: #003366;
+}
+
+/* ==========================================================================
+   Menú Desplegable (REPARADO: Ya no se estira ni genera barras blancas)
+   ========================================================================== */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white !important;
+    width: 220px !important; /* Tamaño fijo controlado */
+    min-width: 220px !important;
+    max-width: 220px !important;
+    height: auto !important;
+    z-index: 1000;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2) !important;
+    border-radius: 0px 0px 10px 10px;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+}
+
+.dropdown-content a {
+    color: #2c3e50 !important; /* Texto oscuro visible dentro del submenú */
+    padding: 12px 20px !important;
+    display: block !important;
+    text-decoration: none !important;
+    text-align: left !important;
+    font-size: 16px !important;
+    background: white !important;
+}
+
+.dropdown-content a:hover {
+    background: #f2f2f2 !important;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block !important; /* Solo se activa al posicionarse sobre el botón */
+}
+
+/* ==========================================================================
+   Sección Principal (Fondo Mural con Letras Blancas Obligatorias)
+   ========================================================================== */
+.inicio-principal {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    /* Oscurecemos el fondo para aislar la tipografía del dibujo */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("docentes/fondocole.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 40px 60px;
+    box-sizing: border-box;
+}
+
+/* Título principal de la historia, misión o visión */
+.inicio-principal h2 {
+    color: white !important;
+    font-size: 38px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Transforma los elementos normales de texto a blanco */
+.inicio-principal * {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px #000000, -2px -2px 4px #000000, 2px -2px 4px #000000, -2px 2px 4px #000000;
+}
+
+/* Formato de lectura para los párrafos de la historia / misión / visión */
+.inicio-principal p {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+    line-height: 1.8 !important;
+    text-align: justify !important;
+    max-width: 1100px;
+    margin: 20px auto !important; /* Centra el bloque en el monitor */
+}
+
+/* Contenedor auxiliar para poder centrar el botón en la pantalla */
+.contenedor-btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 40px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Botones Especiales (Corregidos para evitar interferencias del texto blanco)
+   ========================================================================== */
+.btn-volver {
+    display: inline-block !important;
+    padding: 14px 30px !important;
+    background-color: #003366 !important; /* Azul oscuro fuerte */
+    color: #ffffff !important; /* Letras blancas impecables */
+    text-decoration: none !important;
+    border-radius: 10px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    text-shadow: none !important; /* Quita el sombreado feo heredado */
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.4) !important;
+    transition: all 0.3s ease !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+}
+
+.btn-volver:hover {
+    background-color: #0055aa !important; /* Azul más claro al pasar el mouse */
+    transform: scale(1.05) !important;
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ==========================================================================
+   Cuadros Blancos Estándar (Otras Páginas)
+   ========================================================================== */
+.contenido,
+.historia {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: #ffffff !important; 
+    border-radius: 15px;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.contenido p,
+.historia p,
+.contenido ul,
+.contenido li {
+    color: #2c3e50 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 19px;
+    line-height: 1.8;
+    text-align: justify;
+    text-shadow: none !important;
+    margin-bottom: 15px;
+}
+
+.contenido h2 {
+    color: #0055aa !important;
+    margin-bottom: 20px;
+    font-size: 32px;
+    text-shadow: none !important;
+}
+
+/* ==========================================================================
+   Galería de Áreas Técnicas (REPARADA PARA FILA ÚNICA)
+   ========================================================================== */
+.galeria-areas {
+    display: flex !important;                  /* Cambiado de grid a flex para obligar una sola fila */
+    justify-content: space-between !important; /* Distribuye las 4 imágenes de extremo a extremo */
+    gap: 15px !important;                      /* Espaciado uniforme entre fotos */
+    margin-top: 25px !important;
+    width: 100% !important;
+}
+
+.galeria-areas img {
+    flex: 1 !important;                        /* Obliga a las 4 imágenes a medir lo mismo */
+    width: 0 !important;                       /* Resetea medidas previas */
+    height: 190px !important;                  /* Altura idéntica para mantener la simetría */
+    object-fit: cover !important;              /* Recorta los excesos sin distorsionar la imagen */
+    border-radius: 14px !important;            /* Bordes curvos idénticos */
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.12) !important;
+    transition: transform 0.3s ease !important;
+}
+
+.galeria-areas img:hover {
+    transform: scale(1.04) !important;
+}
+
+/* Ajuste móvil para que en teléfonos no se rompa */
+@media (max-width: 768px) {
+    .galeria-areas {
+        flex-wrap: wrap !important;
+    }
+    .galeria-areas img {
+        flex: none !important;
+        width: calc(50% - 5px) !important;
+        height: 135px !important;
+    }
+}
+/* ==========================================================================
+   Secciones Adicionales
+   ========================================================================== */
+.contenedor-docentes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+.tarjeta-docente {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.tarjeta-docente img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   Diseño Móvil
+   ========================================================================== */
+@media(max-width:768px) {
+    .contenedor-logo { flex-direction: column; text-align: center; }
+    .logo { margin-right: 0; margin-bottom: 15px; }
+    nav ul { flex-direction: column; }
+    .inicio-principal { padding: 20px; }
+    .galeria-areas { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .galeria-carrera {
+        flex-wrap: wrap !important;        /* Permite que las fotos bajen si no caben */
+        gap: 10px !important;
+    }
+    .galeria-carrera img {
+        flex: none !important;
+        width: calc(50% - 5px) !important; /* Se acomodan en un cuadro de 2x2 en el celular */
+        height: 130px !important;
+    }
+} 
+/* ==========================================================================
+   TARJETAS DE CARRERAS
+   ========================================================================== */
+
+.contenedor-carreras {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.tarjeta-carrera {
+    background: white;
+    margin-bottom: 40px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
+}
+
+.tarjeta-carrera h2 {
+    text-align: center;
+    color: #0055aa;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.tarjeta-carrera h3 {
+    color: #003366;
+    margin-top: 20px;
+}
+
+.tarjeta-carrera p,
+.tarjeta-carrera ul,
+.tarjeta-carrera li {
+    color: #2c3e50;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.tarjeta-carrera img {
+    width: 23%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 5px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+}
+
+.tarjeta-carrera img:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}
+
+/* MÓVIL */
+
+@media (max-width: 768px) {
+
+    .tarjeta-carrera {
+        padding: 20px;
+    }
+
+    .tarjeta-carrera img {
+        width: 48%;
+        height: 140px;
+    }
+}
+
+
+
+
+
+
+
